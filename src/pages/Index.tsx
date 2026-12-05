@@ -22,9 +22,11 @@ import StudentStretchingPlan from '@/components/student/StudentStretchingPlan';
 import FitProApiSettings from '@/components/pages/FitProApiSettings';
 import HighPerformanceEngine from '@/components/pages/HighPerformanceEngine';
 import { useAuth } from '@/hooks/useAuth';
+import { useNineTheme } from '@/hooks/useNineTheme';
 
 const Index = () => {
   const { userRole, user } = useAuth();
+  useNineTheme();
   const isTeacher = userRole === 'teacher' || userRole === 'admin';
   const [currentView, setCurrentView] = useState('dashboard');
 
