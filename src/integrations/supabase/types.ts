@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "12.2.12 (cd3cf9e)"
+    PostgrestVersion: "14.18"
   }
   public: {
     Tables: {
@@ -25,6 +25,7 @@ export type Database = {
           teacher_id: string
           was_accurate: boolean | null
         }
+        ComputedFields: never
         Insert: {
           analysis_run_id?: string | null
           complaint_analysis_id?: string | null
@@ -47,18 +48,60 @@ export type Database = {
         }
         Relationships: []
       }
+      ai_quota_limits: {
+        Row: {
+          monthly_limit: number
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          monthly_limit?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          monthly_limit?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      ai_usage_events: {
+        Row: {
+          created_at: string
+          function_name: string
+          id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          function_name: string
+          id?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          function_name?: string
+          id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       assessment_drafts: {
         Row: {
           created_at: string | null
-          draft_data: Json
+          draft_data: NonNullable<Json>
           evaluation_id: string | null
           id: string
           last_saved: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
-          draft_data?: Json
+          draft_data?: NonNullable<Json>
           evaluation_id?: string | null
           id?: string
           last_saved?: string | null
@@ -66,232 +109,50 @@ export type Database = {
         }
         Update: {
           created_at?: string | null
-          draft_data?: Json
+          draft_data?: NonNullable<Json>
           evaluation_id?: string | null
           id?: string
           last_saved?: string | null
           user_id?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "assessment_drafts_evaluation_id_fkey"
-            columns: ["evaluation_id"]
-            isOneToOne: true
-            referencedRelation: "evaluations"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      evaluations: {
-        Row: {
-          adams_test: string | null
-          age: number | null
-          beighton_test: string | null
-          cobb_angle: number | null
-          complaints: string | null
-          cranio_cervical_angle: number | null
-          created_at: string | null
-          height: number | null
-          id: string
-          lumbar_lordosis: number | null
-          ober_test: string | null
-          observations: string | null
-          pelvic_imbalance: number | null
-          pelvic_tilt: number | null
-          scapular_abduction: string | null
-          scapular_elevation: string | null
-          shoulder_imbalance: number | null
-          squat_pattern: string | null
-          status: string | null
-          student_id: string | null
-          teacher_id: string | null
-          thomas_test: string | null
-          thoracic_kyphosis: number | null
-          title: string
-          updated_at: string | null
-          walking_pattern: string | null
-          weight: number | null
-        }
-        Insert: {
-          adams_test?: string | null
-          age?: number | null
-          beighton_test?: string | null
-          cobb_angle?: number | null
-          complaints?: string | null
-          cranio_cervical_angle?: number | null
-          created_at?: string | null
-          height?: number | null
-          id?: string
-          lumbar_lordosis?: number | null
-          ober_test?: string | null
-          observations?: string | null
-          pelvic_imbalance?: number | null
-          pelvic_tilt?: number | null
-          scapular_abduction?: string | null
-          scapular_elevation?: string | null
-          shoulder_imbalance?: number | null
-          squat_pattern?: string | null
-          status?: string | null
-          student_id?: string | null
-          teacher_id?: string | null
-          thomas_test?: string | null
-          thoracic_kyphosis?: number | null
-          title: string
-          updated_at?: string | null
-          walking_pattern?: string | null
-          weight?: number | null
-        }
-        Update: {
-          adams_test?: string | null
-          age?: number | null
-          beighton_test?: string | null
-          cobb_angle?: number | null
-          complaints?: string | null
-          cranio_cervical_angle?: number | null
-          created_at?: string | null
-          height?: number | null
-          id?: string
-          lumbar_lordosis?: number | null
-          ober_test?: string | null
-          observations?: string | null
-          pelvic_imbalance?: number | null
-          pelvic_tilt?: number | null
-          scapular_abduction?: string | null
-          scapular_elevation?: string | null
-          shoulder_imbalance?: number | null
-          squat_pattern?: string | null
-          status?: string | null
-          student_id?: string | null
-          teacher_id?: string | null
-          thomas_test?: string | null
-          thoracic_kyphosis?: number | null
-          title?: string
-          updated_at?: string | null
-          walking_pattern?: string | null
-          weight?: number | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "evaluations_student_id_fkey"
-            columns: ["student_id"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "evaluations_teacher_id_fkey"
-            columns: ["teacher_id"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      exercicios: {
-        Row: {
-          created_at: string
-          id: number
-        }
-        Insert: {
-          created_at?: string
-          id?: number
-        }
-        Update: {
-          created_at?: string
-          id?: number
         }
         Relationships: []
       }
-      photos: {
+      fitpro_integration_tokens: {
         Row: {
-          ai_analysis: Json | null
-          created_at: string | null
-          evaluation_id: string | null
+          created_at: string
           id: string
-          image_url: string
-          is_validated: boolean | null
-          measurements: Json | null
-          view_type: string
+          last_used_at: string | null
+          name: string
+          revoked_at: string | null
+          teacher_id: string
+          token_hash: string
+          token_prefix: string
+          updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          ai_analysis?: Json | null
-          created_at?: string | null
-          evaluation_id?: string | null
+          created_at?: string
           id?: string
-          image_url: string
-          is_validated?: boolean | null
-          measurements?: Json | null
-          view_type: string
+          last_used_at?: string | null
+          name?: string
+          revoked_at?: string | null
+          teacher_id: string
+          token_hash: string
+          token_prefix: string
+          updated_at?: string
         }
         Update: {
-          ai_analysis?: Json | null
-          created_at?: string | null
-          evaluation_id?: string | null
+          created_at?: string
           id?: string
-          image_url?: string
-          is_validated?: boolean | null
-          measurements?: Json | null
-          view_type?: string
+          last_used_at?: string | null
+          name?: string
+          revoked_at?: string | null
+          teacher_id?: string
+          token_hash?: string
+          token_prefix?: string
+          updated_at?: string
         }
-        Relationships: [
-          {
-            foreignKeyName: "photos_evaluation_id_fkey"
-            columns: ["evaluation_id"]
-            isOneToOne: false
-            referencedRelation: "evaluations"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      postural_analyses: {
-        Row: {
-          analysis_date: string | null
-          created_at: string | null
-          created_by: string
-          evaluation_id: string
-          exercise_protocols: Json | null
-          id: string
-          identified_patterns: Json | null
-          overall_score: number
-          recommendations: Json | null
-          risk_level: string
-          updated_at: string | null
-        }
-        Insert: {
-          analysis_date?: string | null
-          created_at?: string | null
-          created_by: string
-          evaluation_id: string
-          exercise_protocols?: Json | null
-          id?: string
-          identified_patterns?: Json | null
-          overall_score: number
-          recommendations?: Json | null
-          risk_level: string
-          updated_at?: string | null
-        }
-        Update: {
-          analysis_date?: string | null
-          created_at?: string | null
-          created_by?: string
-          evaluation_id?: string
-          exercise_protocols?: Json | null
-          id?: string
-          identified_patterns?: Json | null
-          overall_score?: number
-          recommendations?: Json | null
-          risk_level?: string
-          updated_at?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "postural_analyses_evaluation_id_fkey"
-            columns: ["evaluation_id"]
-            isOneToOne: false
-            referencedRelation: "evaluations"
-            referencedColumns: ["id"]
-          },
-        ]
+        Relationships: []
       }
       ppa_analysis_runs: {
         Row: {
@@ -299,15 +160,18 @@ export type Database = {
           confidence_final: number | null
           created_at: string
           dominant_vector: Json | null
+          gait_analysis: Json | null
           id: string
           model_version: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           assessment_id: string
           confidence_final?: number | null
           created_at?: string
           dominant_vector?: Json | null
+          gait_analysis?: Json | null
           id?: string
           model_version?: string | null
           status?: string
@@ -317,6 +181,7 @@ export type Database = {
           confidence_final?: number | null
           created_at?: string
           dominant_vector?: Json | null
+          gait_analysis?: Json | null
           id?: string
           model_version?: string | null
           status?: string
@@ -333,30 +198,31 @@ export type Database = {
       }
       ppa_assessments: {
         Row: {
-          context: Json
+          context: NonNullable<Json>
           created_at: string
           id: string
-          pain: Json
+          pain: NonNullable<Json>
           status: string
           student_id: string
           teacher_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          context?: Json
+          context?: NonNullable<Json>
           created_at?: string
           id?: string
-          pain?: Json
+          pain?: NonNullable<Json>
           status?: string
           student_id: string
           teacher_id: string
           updated_at?: string
         }
         Update: {
-          context?: Json
+          context?: NonNullable<Json>
           created_at?: string
           id?: string
-          pain?: Json
+          pain?: NonNullable<Json>
           status?: string
           student_id?: string
           teacher_id?: string
@@ -394,6 +260,7 @@ export type Database = {
           student_id: string
           weight_kg: number | null
         }
+        ComputedFields: never
         Insert: {
           assessment_id?: string | null
           confidence?: number | null
@@ -422,7 +289,22 @@ export type Database = {
           student_id?: string
           weight_kg?: number | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "ppa_body_comp_assess_fk"
+            columns: ["assessment_id"]
+            isOneToOne: false
+            referencedRelation: "ppa_assessments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ppa_body_comp_student_fk"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       ppa_clusters: {
         Row: {
@@ -432,6 +314,7 @@ export type Database = {
           rationale: Json | null
           score: number
         }
+        ComputedFields: never
         Insert: {
           analysis_run_id: string
           cluster_types?: Json | null
@@ -469,6 +352,7 @@ export type Database = {
           red_flags: Json | null
           student_id: string
         }
+        ComputedFields: never
         Insert: {
           ai_interpretation?: string | null
           assessment_id?: string | null
@@ -493,7 +377,83 @@ export type Database = {
           red_flags?: Json | null
           student_id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "ppa_complaint_assess_fk"
+            columns: ["assessment_id"]
+            isOneToOne: false
+            referencedRelation: "ppa_assessments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ppa_complaint_student_fk"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ppa_consents: {
+        Row: {
+          accepted_at: string
+          assessment_id: string | null
+          created_at: string
+          id: string
+          revoked_at: string | null
+          scopes: NonNullable<Json>
+          signer_name: string
+          student_id: string
+          teacher_id: string
+          term_snapshot: string
+          term_version: string
+          user_agent: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          accepted_at?: string
+          assessment_id?: string | null
+          created_at?: string
+          id?: string
+          revoked_at?: string | null
+          scopes?: NonNullable<Json>
+          signer_name: string
+          student_id: string
+          teacher_id: string
+          term_snapshot: string
+          term_version: string
+          user_agent?: string | null
+        }
+        Update: {
+          accepted_at?: string
+          assessment_id?: string | null
+          created_at?: string
+          id?: string
+          revoked_at?: string | null
+          scopes?: NonNullable<Json>
+          signer_name?: string
+          student_id?: string
+          teacher_id?: string
+          term_snapshot?: string
+          term_version?: string
+          user_agent?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ppa_consents_student_fk"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ppa_consents_teacher_fk"
+            columns: ["teacher_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       ppa_engine_decisions: {
         Row: {
@@ -506,6 +466,7 @@ export type Database = {
           micro_states: Json | null
           risk_level: string
         }
+        ComputedFields: never
         Insert: {
           analysis_run_id: string
           created_at?: string
@@ -546,6 +507,7 @@ export type Database = {
           id: string
           severity: number
         }
+        ComputedFields: never
         Insert: {
           analysis_run_id: string
           chain?: Json | null
@@ -574,6 +536,155 @@ export type Database = {
           },
         ]
       }
+      ppa_functional_tests: {
+        Row: {
+          assessment_id: string | null
+          classification: string | null
+          created_at: string
+          data: NonNullable<Json>
+          id: string
+          performed_at: string
+          student_id: string
+          teacher_id: string
+          test_type: string
+        }
+        ComputedFields: never
+        Insert: {
+          assessment_id?: string | null
+          classification?: string | null
+          created_at?: string
+          data?: NonNullable<Json>
+          id?: string
+          performed_at?: string
+          student_id: string
+          teacher_id: string
+          test_type: string
+        }
+        Update: {
+          assessment_id?: string | null
+          classification?: string | null
+          created_at?: string
+          data?: NonNullable<Json>
+          id?: string
+          performed_at?: string
+          student_id?: string
+          teacher_id?: string
+          test_type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ppa_ft_student_fk"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ppa_ft_teacher_fk"
+            columns: ["teacher_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ppa_live_corrections: {
+        Row: {
+          corrected: boolean
+          created_at: string
+          id: string
+          joint: string
+          macro_key: string
+          note: string | null
+          source: string
+          student_id: string
+          teacher_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          corrected?: boolean
+          created_at?: string
+          id?: string
+          joint: string
+          macro_key: string
+          note?: string | null
+          source?: string
+          student_id: string
+          teacher_id: string
+        }
+        Update: {
+          corrected?: boolean
+          created_at?: string
+          id?: string
+          joint?: string
+          macro_key?: string
+          note?: string | null
+          source?: string
+          student_id?: string
+          teacher_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ppa_live_corrections_macro_key_fkey"
+            columns: ["macro_key"]
+            isOneToOne: false
+            referencedRelation: "ppa_live_rules"
+            referencedColumns: ["macro_key"]
+          },
+        ]
+      }
+      ppa_live_rules: {
+        Row: {
+          corrective: NonNullable<Json>
+          created_at: string
+          cue: string
+          flags: string[]
+          id: string
+          inhibited: string[]
+          joint: string
+          macro_key: string
+          myofascial_lines: string[]
+          name: string
+          overloaded: string[]
+          red_flag_note: string | null
+          risk: string
+          sort_order: number
+        }
+        ComputedFields: never
+        Insert: {
+          corrective?: NonNullable<Json>
+          created_at?: string
+          cue: string
+          flags?: string[]
+          id?: string
+          inhibited?: string[]
+          joint: string
+          macro_key: string
+          myofascial_lines?: string[]
+          name: string
+          overloaded?: string[]
+          red_flag_note?: string | null
+          risk: string
+          sort_order?: number
+        }
+        Update: {
+          corrective?: NonNullable<Json>
+          created_at?: string
+          cue?: string
+          flags?: string[]
+          id?: string
+          inhibited?: string[]
+          joint?: string
+          macro_key?: string
+          myofascial_lines?: string[]
+          name?: string
+          overloaded?: string[]
+          red_flag_note?: string | null
+          risk?: string
+          sort_order?: number
+        }
+        Relationships: []
+      }
       ppa_media_assets: {
         Row: {
           assessment_id: string
@@ -587,6 +698,7 @@ export type Database = {
           type: string
           view: string
         }
+        ComputedFields: never
         Insert: {
           assessment_id: string
           capture_confidence?: number | null
@@ -632,6 +744,7 @@ export type Database = {
           unit: string | null
           value: number
         }
+        ComputedFields: never
         Insert: {
           analysis_run_id: string
           confidence?: number | null
@@ -672,7 +785,9 @@ export type Database = {
           session_id: string | null
           student_id: string
           tns: number | null
+          tremor_events: Json | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -682,6 +797,7 @@ export type Database = {
           session_id?: string | null
           student_id: string
           tns?: number | null
+          tremor_events?: Json | null
         }
         Update: {
           created_at?: string
@@ -692,6 +808,7 @@ export type Database = {
           session_id?: string | null
           student_id?: string
           tns?: number | null
+          tremor_events?: Json | null
         }
         Relationships: [
           {
@@ -706,43 +823,61 @@ export type Database = {
       ppa_movement_analyses: {
         Row: {
           ai_summary: string | null
+          angle_trajectory: Json | null
           assessment_id: string
           created_at: string
           detected_faults: Json | null
           exercise_type: string
           id: string
           keypoint_trajectory: Json | null
+          pattern_match: string | null
+          protocol_key: string | null
           rom_data: Json | null
           video_url: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_summary?: string | null
+          angle_trajectory?: Json | null
           assessment_id: string
           created_at?: string
           detected_faults?: Json | null
           exercise_type: string
           id?: string
           keypoint_trajectory?: Json | null
+          pattern_match?: string | null
+          protocol_key?: string | null
           rom_data?: Json | null
           video_url?: string | null
         }
         Update: {
           ai_summary?: string | null
+          angle_trajectory?: Json | null
           assessment_id?: string
           created_at?: string
           detected_faults?: Json | null
           exercise_type?: string
           id?: string
           keypoint_trajectory?: Json | null
+          pattern_match?: string | null
+          protocol_key?: string | null
           rom_data?: Json | null
           video_url?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "ppa_movement_assess_fk"
+            columns: ["assessment_id"]
+            isOneToOne: false
+            referencedRelation: "ppa_assessments"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       ppa_plan_links: {
         Row: {
           active: boolean
-          analysis_run_id: string
+          analysis_run_id: string | null
           created_at: string
           id: string
           periodizer_plan_id: string | null
@@ -750,11 +885,13 @@ export type Database = {
           recommendations: Json | null
           report_html: string | null
           smart_treino_plan_id: string | null
+          stretching_plan: Json | null
           student_id: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
-          analysis_run_id: string
+          analysis_run_id?: string | null
           created_at?: string
           id?: string
           periodizer_plan_id?: string | null
@@ -762,11 +899,12 @@ export type Database = {
           recommendations?: Json | null
           report_html?: string | null
           smart_treino_plan_id?: string | null
+          stretching_plan?: Json | null
           student_id: string
         }
         Update: {
           active?: boolean
-          analysis_run_id?: string
+          analysis_run_id?: string | null
           created_at?: string
           id?: string
           periodizer_plan_id?: string | null
@@ -774,6 +912,7 @@ export type Database = {
           recommendations?: Json | null
           report_html?: string | null
           smart_treino_plan_id?: string | null
+          stretching_plan?: Json | null
           student_id?: string
         }
         Relationships: [
@@ -800,16 +939,17 @@ export type Database = {
           created_at: string
           id: string
           protocol_key: string
-          steps: Json
+          steps: NonNullable<Json>
           version: number
         }
+        ComputedFields: never
         Insert: {
           category: string
           contraindications?: Json | null
           created_at?: string
           id?: string
           protocol_key: string
-          steps?: Json
+          steps?: NonNullable<Json>
           version?: number
         }
         Update: {
@@ -818,10 +958,65 @@ export type Database = {
           created_at?: string
           id?: string
           protocol_key?: string
-          steps?: Json
+          steps?: NonNullable<Json>
           version?: number
         }
         Relationships: []
+      }
+      ppa_sprint_assessments: {
+        Row: {
+          assessment_id: string | null
+          cardiovascular_recovery_ok: boolean
+          created_at: string
+          forward_head_posture_detected: boolean
+          id: string
+          peak_speed_kmh: number
+          result: NonNullable<Json>
+          stride_frequency_hz: number | null
+          student_id: string
+          thoracic_mobility_restricted: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          assessment_id?: string | null
+          cardiovascular_recovery_ok?: boolean
+          created_at?: string
+          forward_head_posture_detected?: boolean
+          id?: string
+          peak_speed_kmh?: number
+          result: NonNullable<Json>
+          stride_frequency_hz?: number | null
+          student_id: string
+          thoracic_mobility_restricted?: boolean
+        }
+        Update: {
+          assessment_id?: string | null
+          cardiovascular_recovery_ok?: boolean
+          created_at?: string
+          forward_head_posture_detected?: boolean
+          id?: string
+          peak_speed_kmh?: number
+          result?: NonNullable<Json>
+          stride_frequency_hz?: number | null
+          student_id?: string
+          thoracic_mobility_restricted?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ppa_sprint_assessments_assessment_id_fkey"
+            columns: ["assessment_id"]
+            isOneToOne: false
+            referencedRelation: "ppa_assessments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ppa_sprint_student_fk"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       profiles: {
         Row: {
@@ -833,6 +1028,7 @@ export type Database = {
           role: Database["public"]["Enums"]["user_role"]
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string | null
@@ -853,41 +1049,6 @@ export type Database = {
         }
         Relationships: []
       }
-      reports: {
-        Row: {
-          created_at: string | null
-          evaluation_id: string | null
-          id: string
-          is_shared: boolean | null
-          pdf_url: string | null
-          share_token: string | null
-        }
-        Insert: {
-          created_at?: string | null
-          evaluation_id?: string | null
-          id?: string
-          is_shared?: boolean | null
-          pdf_url?: string | null
-          share_token?: string | null
-        }
-        Update: {
-          created_at?: string | null
-          evaluation_id?: string | null
-          id?: string
-          is_shared?: boolean | null
-          pdf_url?: string | null
-          share_token?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "reports_evaluation_id_fkey"
-            columns: ["evaluation_id"]
-            isOneToOne: false
-            referencedRelation: "evaluations"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       students: {
         Row: {
           created_at: string | null
@@ -895,6 +1056,7 @@ export type Database = {
           student_id: string | null
           teacher_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -924,33 +1086,50 @@ export type Database = {
           },
         ]
       }
-      user_feedback: {
+      teacher_access: {
         Row: {
-          created_at: string | null
-          id: string
-          message: string
-          status: string | null
-          type: string
-          updated_at: string | null
-          user_id: string | null
+          created_at: string
+          plan_status: string
+          trial_ends_at: string
+          user_id: string
         }
+        ComputedFields: never
         Insert: {
-          created_at?: string | null
-          id?: string
-          message: string
-          status?: string | null
-          type: string
-          updated_at?: string | null
-          user_id?: string | null
+          created_at?: string
+          plan_status?: string
+          trial_ends_at?: string
+          user_id: string
         }
         Update: {
-          created_at?: string | null
+          created_at?: string
+          plan_status?: string
+          trial_ends_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_consents: {
+        Row: {
+          accepted_at: string
+          consent_type: string
+          id: string
+          user_id: string
+          version: string
+        }
+        ComputedFields: never
+        Insert: {
+          accepted_at?: string
+          consent_type: string
           id?: string
-          message?: string
-          status?: string | null
-          type?: string
-          updated_at?: string | null
-          user_id?: string | null
+          user_id: string
+          version: string
+        }
+        Update: {
+          accepted_at?: string
+          consent_type?: string
+          id?: string
+          user_id?: string
+          version?: string
         }
         Relationships: []
       }
@@ -985,25 +1164,12 @@ export type Database = {
         Returns: undefined
       }
       can_perform_action: { Args: { required_role: string }; Returns: boolean }
-      create_evaluation: {
-        Args: { p_student_id?: string; p_title: string }
-        Returns: {
-          evaluation_id: string
-          message: string
-          success: boolean
-        }[]
+      consume_ai_quota: {
+        Args: { _function_name: string; _user_id: string }
+        Returns: Json
       }
-      get_student_evaluations: {
-        Args: { student_id?: string }
-        Returns: {
-          created_at: string
-          id: string
-          status: string
-          teacher_email: string
-          teacher_name: string
-          title: string
-        }[]
-      }
+      get_my_ai_quota: { Args: Record<PropertyKey, never>; Returns: Json }
+      get_teacher_access: { Args: Record<PropertyKey, never>; Returns: Json }
       get_teacher_students: {
         Args: { teacher_id?: string }
         Returns: {
@@ -1036,13 +1202,6 @@ export type Database = {
         Args: { role_to_remove: string; target_user_id: string }
         Returns: boolean
       }
-      update_evaluation_status: {
-        Args: { evaluation_id: string; new_status: string }
-        Returns: {
-          message: string
-          success: boolean
-        }[]
-      }
       user_has_permission: {
         Args: { check_permission: string }
         Returns: boolean
@@ -1065,12 +1224,12 @@ export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1094,11 +1253,11 @@ export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1119,11 +1278,11 @@ export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1144,11 +1303,11 @@ export type Enums<
   DefaultSchemaEnumNameOrOptions extends
     | keyof DefaultSchema["Enums"]
     | { schema: keyof DatabaseWithoutInternals },
-  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaEnumNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1161,11 +1320,11 @@ export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
     | keyof DefaultSchema["CompositeTypes"]
     | { schema: keyof DatabaseWithoutInternals },
-  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
-    : never = never,
+    : never) = never,
 > = PublicCompositeTypeNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
