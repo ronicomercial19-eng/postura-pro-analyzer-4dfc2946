@@ -9,6 +9,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { AlertCircle, Loader2, CheckCircle, Eye, EyeOff } from 'lucide-react';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { useNavigate } from 'react-router-dom';
+import loginBackgroundVideo from '@/assets/login-postura-pro.mp4.asset.json';
 
 const AuthPage = () => {
   // Estados do formulário
@@ -110,9 +111,22 @@ const AuthPage = () => {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 p-4">
-      <div className="w-full max-w-md space-y-4">
-        <Card>
+    <div className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background p-4">
+      <video
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+        src={loginBackgroundVideo.url}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        aria-hidden="true"
+        tabIndex={-1}
+      />
+      <div className="pointer-events-none absolute inset-0 bg-background/35" aria-hidden="true" />
+
+      <div className="relative z-10 w-full max-w-md space-y-4">
+        <Card className="border-border/60 bg-card/95 shadow-2xl backdrop-blur-md">
           <CardHeader className="text-center">
             <CardTitle className="text-2xl font-bold text-gray-900">PosturaPro</CardTitle>
             <CardDescription>
