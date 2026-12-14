@@ -10,6 +10,8 @@ import { AlertCircle, Loader2, CheckCircle, Eye, EyeOff } from 'lucide-react';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { useNavigate } from 'react-router-dom';
 import AuthDebug from './AuthDebug';
+import BodyScan from '@/components/nine/BodyScan';
+import NineSeal from '@/components/nine/NineSeal';
 
 const AuthPage = () => {
   // Estados do formulário
@@ -118,8 +120,15 @@ const AuthPage = () => {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 p-4">
+    <div className="min-h-screen bg-background lg:grid lg:grid-cols-[1.15fr_1fr]">
+      <aside className="relative hidden flex-col items-center justify-between overflow-hidden border-r border-border bg-[radial-gradient(ellipse_at_50%_40%,hsl(var(--card))_0%,hsl(var(--background))_72%)] p-10 lg:flex">
+        <NineSeal />
+        <BodyScan labels helix className="h-[72vh] w-full max-w-[560px]" />
+        <p className="nine-overline text-center">Dado, leitura e acompanhamento</p>
+      </aside>
+      <div className="flex min-h-screen items-center justify-center p-4">
       <div className="w-full max-w-md space-y-4">
+        <div className="flex justify-center lg:hidden"><NineSeal /></div>
         <Card>
           <CardHeader className="text-center">
             <CardTitle className="text-2xl font-bold text-gray-900">PosturaPro</CardTitle>
@@ -304,6 +313,7 @@ const AuthPage = () => {
         </Card>
         
         {/* Botão de Debug (apenas em desenvolvimento) */}
+        {import.meta.env.DEV && (
         <div className="text-center">
           <Button
             variant="ghost"
@@ -314,8 +324,10 @@ const AuthPage = () => {
             {showDebug ? 'Ocultar' : 'Mostrar'} Debug
           </Button>
         </div>
+        )}
         
-        {showDebug && <AuthDebug />}
+        {import.meta.env.DEV && showDebug && <AuthDebug />}
+      </div>
       </div>
     </div>
   );
