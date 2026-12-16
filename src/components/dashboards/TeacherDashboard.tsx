@@ -5,6 +5,7 @@ import { Users, Activity, Zap, ArrowRight, Plus, BarChart3, BookOpen, TrendingUp
 import { supabase } from '@/integrations/supabase/client';
 import { useActiveAssessment } from '@/contexts/ActiveAssessmentContext';
 import { statusOf, STATUS_CHIP } from '@/lib/assessmentStatus';
+import BodyScan from '@/components/nine/BodyScan';
 
 interface Props { onNavigate: (view: string) => void; }
 
@@ -93,20 +94,23 @@ const TeacherDashboard = ({ onNavigate }: Props) => {
 
   return (
     <div className="space-y-6 pb-20 md:pb-6">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h2 className="font-heading text-2xl font-bold">Painel do coach</h2>
-          <p className="text-sm text-muted-foreground">Visão geral dos seus alunos e avaliações</p>
-        </div>
-        <div className="flex gap-2">
-          <Button variant="outline" className="h-11" onClick={() => onNavigate('express')}>
-            <Zap className="mr-2 h-4 w-4" /> Análise express
-          </Button>
-          <Button className="h-11" onClick={() => onNavigate('clients')}>
-            <Plus className="mr-2 h-4 w-4" /> Nova avaliação
-          </Button>
-        </div>
-      </div>
+      <Card className="relative min-h-[196px] overflow-hidden">
+        <BodyScan variant="upper" className="pointer-events-none absolute inset-y-0 right-0 hidden h-full w-[40%] md:block" />
+        <CardContent className="relative z-10 space-y-4 p-6 md:max-w-[62%]">
+          <div>
+            <h2 className="font-heading text-2xl font-bold">Painel do coach</h2>
+            <p className="text-sm text-muted-foreground">Visão geral dos seus alunos e avaliações</p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Button variant="outline" className="h-11" onClick={() => onNavigate('express')}>
+              <Zap className="mr-2 h-4 w-4" /> Análise express
+            </Button>
+            <Button className="h-11" onClick={() => onNavigate('clients')}>
+              <Plus className="mr-2 h-4 w-4" /> Nova avaliação
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
 
       {failed && (
         <Card>
