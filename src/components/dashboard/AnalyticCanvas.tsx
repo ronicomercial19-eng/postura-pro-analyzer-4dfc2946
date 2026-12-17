@@ -6,6 +6,7 @@ import { Label } from '@/components/ui/label';
 import { Slider } from '@/components/ui/slider';
 import { Ruler, Crosshair, RotateCcw, ZoomIn, ZoomOut, Loader2, ImageOff, AlertTriangle } from 'lucide-react';
 import { resolvePhotoUrl, isPlaceholderUrl } from '@/lib/photoUrl';
+import BodyScan from '@/components/nine/BodyScan';
 
 interface Keypoint {
   name: string;
@@ -229,10 +230,11 @@ const AnalyticCanvas = ({
         </div>
       )}
       {status === 'empty' && (
-        <div className="flex min-h-[240px] flex-col items-center justify-center gap-2 px-6 text-center text-muted-foreground">
-          <ImageOff className="h-6 w-6" />
-          <p className="text-sm font-medium text-foreground">Sem foto para esta avaliação</p>
-          <p className="max-w-xs text-xs">Faça a coleta das fotos para ver prumo, marcadores e ângulos sobre a imagem.</p>
+        <div className="relative flex min-h-[260px] flex-col items-center justify-center gap-2 px-6 text-center text-muted-foreground">
+          <BodyScan variant="upper" className="pointer-events-none absolute inset-0 h-full w-full opacity-35" />
+          <ImageOff className="relative z-10 h-6 w-6" />
+          <p className="relative z-10 text-sm font-medium text-foreground">Sem foto para esta avaliação</p>
+          <p className="relative z-10 max-w-xs text-xs">Faça a coleta das fotos para ver prumo, marcadores e ângulos sobre a imagem.</p>
         </div>
       )}
       {status === 'error' && (
