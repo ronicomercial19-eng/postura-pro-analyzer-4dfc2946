@@ -1,4 +1,6 @@
+import { enforceAiQuota } from "./ai-quota.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { COHERENCE_RULES, ctxValue, enrichFindings, isExpress, normalizeReport, patientBlock, sanitizeMetrics } from "./grounding.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -9,6 +11,8 @@ serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders });
   }
+  const quotaBlock = await enforceAiQuota(req, 'analyze-report', corsHeaders);
+  if (quotaBlock) return quotaBlock;
 
   try {
     const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
@@ -16,6 +20,10 @@ serve(async (req) => {
 
     const { findings, metrics, clusters, clientData, context, pain } = await req.json();
     console.log('Received report analysis request');
+
+    const express = isExpress(context);
+    const enriched = enrichFindings(findings);
+    const cleanMetrics = sanitizeMetrics(metrics);
 
     const systemPrompt = `Você é um especialista em biomecânica postural e análise clínica do sistema 9FIT PPA (Postura Pro Analyzer).
 
@@ -52,36 +60,37 @@ REGRAS DE INTERVENÇÃO:
 - Blocos A/B/C obrigatórios (Interface Solo → Quadril → Progressão de Carga)
 - Ordem: Ativação → Estabilidade → Força → Alongamento (controlado, no final)
 - NUNCA alongamento passivo pré-treino (Fator Cleiton)
+${COHERENCE_RULES}
 
 Sua tarefa é analisar os dados e gerar o relatório final integrado.`;
 
     const userPrompt = `Analise os seguintes dados da avaliação postural e gere o relatório final:
 
 PACIENTE:
-${JSON.stringify(clientData || {}, null, 2)}
+${patientBlock(clientData, express)}
 
 CONTEXTO:
-- Calçado: ${context?.footwear || 'Não informado'}
-- Superfície: ${context?.surface || 'Não informada'}
-- Objetivo: ${context?.objective || 'Não informado'}
-- Ambiente: ${context?.environment || 'Não informado'}
+- Calçado: ${ctxValue(context?.footwear)}
+- Superfície: ${ctxValue(context?.surface)}
+- Objetivo: ${ctxValue(context?.objective)}
+- Ambiente: ${ctxValue(context?.environment)}
 
 DOR:
-- Região: ${pain?.region || 'Nenhuma'}
-- Intensidade: ${pain?.intensity || 0}/10
-- Gatilhos: ${pain?.triggers || 'Nenhum'}
+- Região: ${ctxValue(pain?.region)}
+- Intensidade: ${pain?.intensity ?? 0}/10
+- Gatilhos: ${ctxValue(pain?.triggers)}
 
-ACHADOS:
-${JSON.stringify(findings || [], null, 2)}
+ACHADOS (códigos oficiais; use exatamente estes nomes):
+${JSON.stringify(enriched, null, 2)}
 
 MÉTRICAS:
-${JSON.stringify(metrics || [], null, 2)}
+${JSON.stringify(cleanMetrics, null, 2)}
 
 CLUSTERS:
 ${JSON.stringify(clusters || [], null, 2)}
 
 Gere o relatório final completo com:
-1. GPS biomecânico com mapeamento de desvios
+1. GPS biomecânico com mapeamento de desvios (apenas os que tenham achado correspondente)
 2. Blocos de intervenção A/B/C (Interface Solo, Quadril, Progressão)
 3. Red flags (edema, formigamento, dor aguda, falseio joelho)
 4. Aplicar Fator Cleiton: priorizar stiffness sobre alongamento
@@ -211,7 +220,7 @@ Gere o relatório final completo com:
           }
         }],
         tool_choice: { type: 'function', function: { name: 'generate_postural_report' } },
-        temperature: 0.3,
+        temperature: 0.2,
       }),
     });
 
@@ -227,10 +236,13 @@ Gere o relatório final completo com:
     const toolCall = aiResponse.choices?.[0]?.message?.tool_calls?.[0];
     if (!toolCall || toolCall.function.name !== 'generate_postural_report') throw new Error('Unexpected AI response format');
 
-    const report = JSON.parse(toolCall.function.arguments);
+    const rawReport = JSON.parse(toolCall.function.arguments);
+    // Garante que achados e conclusão contam a mesma história (ver grounding.ts).
+    const { report, adjustments } = normalizeReport(rawReport, Array.isArray(findings) ? findings : [], pain, express);
+    if (adjustments.length) console.log('Report adjusted for consistency:', adjustments.join(' | '));
     console.log('Report generated:', report.macro_diagnosis);
 
-    return new Response(JSON.stringify({ status: 'success', report }), {
+    return new Response(JSON.stringify({ status: 'success', report, consistency: { express, adjustments } }), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 200,
     });
   } catch (error) {
