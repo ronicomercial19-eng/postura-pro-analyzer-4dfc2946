@@ -8,6 +8,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { useActiveAssessment } from '@/contexts/ActiveAssessmentContext';
 import { statusOf, STATUS_CHIP } from '@/lib/assessmentStatus';
+import BodyScan from '@/components/nine/BodyScan';
 
 interface Props { onNavigate: (view: string) => void; }
 
@@ -99,10 +100,13 @@ const StudentDashboard = ({ onNavigate }: Props) => {
 
   return (
     <div className="space-y-6 pb-20 md:pb-6">
-      <div>
-        <h2 className="font-heading text-2xl font-bold">Meu painel</h2>
-        <p className="text-sm text-muted-foreground">Sua avaliação, plano e progresso</p>
-      </div>
+      <Card className="relative min-h-[150px] overflow-hidden">
+        <BodyScan variant="upper" className="pointer-events-none absolute inset-y-0 right-0 hidden h-full w-[40%] md:block" />
+        <CardContent className="relative z-10 p-6 md:max-w-[62%]">
+          <h2 className="font-heading text-2xl font-bold">Meu painel</h2>
+          <p className="text-sm text-muted-foreground">Sua avaliação, plano e progresso</p>
+        </CardContent>
+      </Card>
 
       {failed && (
         <Card>

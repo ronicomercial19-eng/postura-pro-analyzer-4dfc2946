@@ -9,6 +9,9 @@ import { useAuth } from '@/hooks/useAuth';
 import { AlertCircle, Loader2, CheckCircle, Eye, EyeOff } from 'lucide-react';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { useNavigate } from 'react-router-dom';
+import loginBackgroundVideo from '@/assets/login-postura-pro.mp4.asset.json';
+
+const glassFieldClass = 'h-12 rounded-2xl border-border/30 bg-background/20 px-4 text-foreground shadow-lg backdrop-blur-2xl placeholder:text-muted-foreground focus-visible:ring-primary/70';
 
 const AuthPage = () => {
   // Estados do formulário
@@ -22,6 +25,8 @@ const AuthPage = () => {
   const [success, setSuccess] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [activeTab, setActiveTab] = useState('login');
+  const [showDebug, setShowDebug] = useState(false);
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
   
   const { signIn, signUp, user, loading, initialized } = useAuth();
   const navigate = useNavigate();
@@ -82,6 +87,11 @@ const AuthPage = () => {
       return;
     }
     
+    if (!acceptedTerms) {
+      setError('É necessário aceitar os Termos de Uso, a Política de Privacidade e o processamento de imagens por IA.');
+      return;
+    }
+
     const result = await signUp(email, password, fullName, role);
     
     if (!result.success) {
@@ -110,20 +120,33 @@ const AuthPage = () => {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 p-4">
-      <div className="w-full max-w-md space-y-4">
-        <Card>
+    <div className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background p-4">
+      <video
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+        src={loginBackgroundVideo.url}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        aria-hidden="true"
+        tabIndex={-1}
+      />
+      <div className="pointer-events-none absolute inset-0 bg-background/15" aria-hidden="true" />
+
+      <div className="relative z-10 w-full max-w-md space-y-4">
+        <Card className="border-0 bg-transparent shadow-none">
           <CardHeader className="text-center">
-            <CardTitle className="text-2xl font-bold text-gray-900">PosturaPro</CardTitle>
-            <CardDescription>
+            <CardTitle className="text-3xl font-bold tracking-tight text-foreground">PosturaPro</CardTitle>
+            <CardDescription className="text-foreground/75">
               Sistema de Análise Postural Inteligente
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
-              <TabsList className="grid w-full grid-cols-2">
-                <TabsTrigger value="login">Entrar</TabsTrigger>
-                <TabsTrigger value="register">Criar Conta</TabsTrigger>
+            <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-5">
+              <TabsList className="grid h-12 w-full grid-cols-2 rounded-2xl border border-border/20 bg-background/20 p-1 backdrop-blur-2xl">
+                <TabsTrigger value="login" className="rounded-xl data-[state=active]:bg-background/40 data-[state=active]:text-foreground">Entrar</TabsTrigger>
+                <TabsTrigger value="register" className="rounded-xl data-[state=active]:bg-background/40 data-[state=active]:text-foreground">Criar Conta</TabsTrigger>
               </TabsList>
               
               {/* Tab de Login */}
@@ -139,6 +162,7 @@ const AuthPage = () => {
                       placeholder="seu@email.com"
                       required
                       disabled={loading}
+                      className={glassFieldClass}
                     />
                   </div>
                   
@@ -154,6 +178,7 @@ const AuthPage = () => {
                         required
                         disabled={loading}
                         minLength={6}
+                        className={glassFieldClass}
                       />
                       <Button
                         type="button"
@@ -172,14 +197,14 @@ const AuthPage = () => {
                     </div>
                   </div>
                   
-                  <Button type="submit" className="w-full" disabled={loading}>
+                  <Button type="submit" className="h-12 w-full rounded-2xl" disabled={loading}>
                     {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                     Entrar
                   </Button>
                 </form>
                 
               </TabsContent>
-              
+
               {/* Tab de Registro */}
               <TabsContent value="register">
                 <form onSubmit={handleSignUp} className="space-y-4">
@@ -192,6 +217,7 @@ const AuthPage = () => {
                       placeholder="Seu nome completo"
                       required
                       disabled={loading}
+                      className={glassFieldClass}
                     />
                   </div>
                   
@@ -202,7 +228,7 @@ const AuthPage = () => {
                       onValueChange={(value: 'teacher' | 'student') => setRole(value)}
                       disabled={loading}
                     >
-                      <SelectTrigger id="register-role">
+                      <SelectTrigger id="register-role" className={glassFieldClass}>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -212,6 +238,21 @@ const AuthPage = () => {
                     </Select>
                   </div>
                   
+                  <label className="flex items-start gap-2 text-xs text-muted-foreground">
+                    <input
+                      type="checkbox"
+                      className="mt-0.5"
+                      checked={acceptedTerms}
+                      onChange={(e) => setAcceptedTerms(e.target.checked)}
+                      disabled={loading}
+                    />
+                    <span>
+                      Li e aceito os <a href="/termos" target="_blank" className="underline text-primary">Termos de Uso</a> e a{' '}
+                      <a href="/privacidade" target="_blank" className="underline text-primary">Política de Privacidade</a>, e autorizo o
+                      processamento de imagens corporais por IA (dados sensíveis — LGPD art. 11).
+                    </span>
+                  </label>
+
                   <div className="space-y-2">
                     <Label htmlFor="register-email">Email</Label>
                     <Input
@@ -222,6 +263,7 @@ const AuthPage = () => {
                       placeholder="seu@email.com"
                       required
                       disabled={loading}
+                      className={glassFieldClass}
                     />
                   </div>
                   
@@ -237,6 +279,7 @@ const AuthPage = () => {
                         required
                         disabled={loading}
                         minLength={6}
+                        className={glassFieldClass}
                       />
                       <Button
                         type="button"
@@ -253,10 +296,10 @@ const AuthPage = () => {
                         )}
                       </Button>
                     </div>
-                    <p className="text-xs text-gray-500">Mínimo 6 caracteres</p>
+                    <p className="text-xs text-muted-foreground">Mínimo 6 caracteres</p>
                   </div>
                   
-                  <Button type="submit" className="w-full" disabled={loading}>
+                  <Button type="submit" className="h-12 w-full rounded-2xl" disabled={loading}>
                     {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                     Criar Conta
                   </Button>
