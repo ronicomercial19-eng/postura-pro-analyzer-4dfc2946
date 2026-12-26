@@ -1,4 +1,4 @@
-import { enforceAiQuota } from "./ai-quota.ts";
+import { enforceAiQuota } from "../_shared/ai-quota.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { COHERENCE_RULES, ctxValue, enrichFindings, isExpress, normalizeReport, patientBlock, sanitizeMetrics } from "./grounding.ts";
 

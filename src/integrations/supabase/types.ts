@@ -25,7 +25,6 @@ export type Database = {
           teacher_id: string
           was_accurate: boolean | null
         }
-        ComputedFields: never
         Insert: {
           analysis_run_id?: string | null
           complaint_analysis_id?: string | null
@@ -54,7 +53,6 @@ export type Database = {
           updated_at: string
           user_id: string
         }
-        ComputedFields: never
         Insert: {
           monthly_limit?: number
           updated_at?: string
@@ -74,7 +72,6 @@ export type Database = {
           id: string
           user_id: string
         }
-        ComputedFields: never
         Insert: {
           created_at?: string
           function_name: string
@@ -92,16 +89,15 @@ export type Database = {
       assessment_drafts: {
         Row: {
           created_at: string | null
-          draft_data: NonNullable<Json>
+          draft_data: Json
           evaluation_id: string | null
           id: string
           last_saved: string | null
           user_id: string | null
         }
-        ComputedFields: never
         Insert: {
           created_at?: string | null
-          draft_data?: NonNullable<Json>
+          draft_data?: Json
           evaluation_id?: string | null
           id?: string
           last_saved?: string | null
@@ -109,7 +105,7 @@ export type Database = {
         }
         Update: {
           created_at?: string | null
-          draft_data?: NonNullable<Json>
+          draft_data?: Json
           evaluation_id?: string | null
           id?: string
           last_saved?: string | null
@@ -129,7 +125,6 @@ export type Database = {
           token_prefix: string
           updated_at: string
         }
-        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -165,7 +160,6 @@ export type Database = {
           model_version: string | null
           status: string
         }
-        ComputedFields: never
         Insert: {
           assessment_id: string
           confidence_final?: number | null
@@ -198,31 +192,30 @@ export type Database = {
       }
       ppa_assessments: {
         Row: {
-          context: NonNullable<Json>
+          context: Json
           created_at: string
           id: string
-          pain: NonNullable<Json>
+          pain: Json
           status: string
           student_id: string
           teacher_id: string
           updated_at: string
         }
-        ComputedFields: never
         Insert: {
-          context?: NonNullable<Json>
+          context?: Json
           created_at?: string
           id?: string
-          pain?: NonNullable<Json>
+          pain?: Json
           status?: string
           student_id: string
           teacher_id: string
           updated_at?: string
         }
         Update: {
-          context?: NonNullable<Json>
+          context?: Json
           created_at?: string
           id?: string
-          pain?: NonNullable<Json>
+          pain?: Json
           status?: string
           student_id?: string
           teacher_id?: string
@@ -260,7 +253,6 @@ export type Database = {
           student_id: string
           weight_kg: number | null
         }
-        ComputedFields: never
         Insert: {
           assessment_id?: string | null
           confidence?: number | null
@@ -314,7 +306,6 @@ export type Database = {
           rationale: Json | null
           score: number
         }
-        ComputedFields: never
         Insert: {
           analysis_run_id: string
           cluster_types?: Json | null
@@ -352,7 +343,6 @@ export type Database = {
           red_flags: Json | null
           student_id: string
         }
-        ComputedFields: never
         Insert: {
           ai_interpretation?: string | null
           assessment_id?: string | null
@@ -401,7 +391,7 @@ export type Database = {
           created_at: string
           id: string
           revoked_at: string | null
-          scopes: NonNullable<Json>
+          scopes: Json
           signer_name: string
           student_id: string
           teacher_id: string
@@ -409,14 +399,13 @@ export type Database = {
           term_version: string
           user_agent: string | null
         }
-        ComputedFields: never
         Insert: {
           accepted_at?: string
           assessment_id?: string | null
           created_at?: string
           id?: string
           revoked_at?: string | null
-          scopes?: NonNullable<Json>
+          scopes?: Json
           signer_name: string
           student_id: string
           teacher_id: string
@@ -430,7 +419,7 @@ export type Database = {
           created_at?: string
           id?: string
           revoked_at?: string | null
-          scopes?: NonNullable<Json>
+          scopes?: Json
           signer_name?: string
           student_id?: string
           teacher_id?: string
@@ -466,7 +455,6 @@ export type Database = {
           micro_states: Json | null
           risk_level: string
         }
-        ComputedFields: never
         Insert: {
           analysis_run_id: string
           created_at?: string
@@ -507,7 +495,6 @@ export type Database = {
           id: string
           severity: number
         }
-        ComputedFields: never
         Insert: {
           analysis_run_id: string
           chain?: Json | null
@@ -541,19 +528,18 @@ export type Database = {
           assessment_id: string | null
           classification: string | null
           created_at: string
-          data: NonNullable<Json>
+          data: Json
           id: string
           performed_at: string
           student_id: string
           teacher_id: string
           test_type: string
         }
-        ComputedFields: never
         Insert: {
           assessment_id?: string | null
           classification?: string | null
           created_at?: string
-          data?: NonNullable<Json>
+          data?: Json
           id?: string
           performed_at?: string
           student_id: string
@@ -564,7 +550,7 @@ export type Database = {
           assessment_id?: string | null
           classification?: string | null
           created_at?: string
-          data?: NonNullable<Json>
+          data?: Json
           id?: string
           performed_at?: string
           student_id?: string
@@ -600,7 +586,6 @@ export type Database = {
           student_id: string
           teacher_id: string
         }
-        ComputedFields: never
         Insert: {
           corrected?: boolean
           created_at?: string
@@ -635,7 +620,7 @@ export type Database = {
       }
       ppa_live_rules: {
         Row: {
-          corrective: NonNullable<Json>
+          corrective: Json
           created_at: string
           cue: string
           flags: string[]
@@ -650,9 +635,8 @@ export type Database = {
           risk: string
           sort_order: number
         }
-        ComputedFields: never
         Insert: {
-          corrective?: NonNullable<Json>
+          corrective?: Json
           created_at?: string
           cue: string
           flags?: string[]
@@ -668,7 +652,7 @@ export type Database = {
           sort_order?: number
         }
         Update: {
-          corrective?: NonNullable<Json>
+          corrective?: Json
           created_at?: string
           cue?: string
           flags?: string[]
@@ -698,7 +682,6 @@ export type Database = {
           type: string
           view: string
         }
-        ComputedFields: never
         Insert: {
           assessment_id: string
           capture_confidence?: number | null
@@ -744,7 +727,6 @@ export type Database = {
           unit: string | null
           value: number
         }
-        ComputedFields: never
         Insert: {
           analysis_run_id: string
           confidence?: number | null
@@ -787,7 +769,6 @@ export type Database = {
           tns: number | null
           tremor_events: Json | null
         }
-        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -835,7 +816,6 @@ export type Database = {
           rom_data: Json | null
           video_url: string | null
         }
-        ComputedFields: never
         Insert: {
           ai_summary?: string | null
           angle_trajectory?: Json | null
@@ -888,7 +868,6 @@ export type Database = {
           stretching_plan: Json | null
           student_id: string
         }
-        ComputedFields: never
         Insert: {
           active?: boolean
           analysis_run_id?: string | null
@@ -939,17 +918,16 @@ export type Database = {
           created_at: string
           id: string
           protocol_key: string
-          steps: NonNullable<Json>
+          steps: Json
           version: number
         }
-        ComputedFields: never
         Insert: {
           category: string
           contraindications?: Json | null
           created_at?: string
           id?: string
           protocol_key: string
-          steps?: NonNullable<Json>
+          steps?: Json
           version?: number
         }
         Update: {
@@ -958,7 +936,7 @@ export type Database = {
           created_at?: string
           id?: string
           protocol_key?: string
-          steps?: NonNullable<Json>
+          steps?: Json
           version?: number
         }
         Relationships: []
@@ -971,12 +949,11 @@ export type Database = {
           forward_head_posture_detected: boolean
           id: string
           peak_speed_kmh: number
-          result: NonNullable<Json>
+          result: Json
           stride_frequency_hz: number | null
           student_id: string
           thoracic_mobility_restricted: boolean
         }
-        ComputedFields: never
         Insert: {
           assessment_id?: string | null
           cardiovascular_recovery_ok?: boolean
@@ -984,7 +961,7 @@ export type Database = {
           forward_head_posture_detected?: boolean
           id?: string
           peak_speed_kmh?: number
-          result: NonNullable<Json>
+          result: Json
           stride_frequency_hz?: number | null
           student_id: string
           thoracic_mobility_restricted?: boolean
@@ -996,7 +973,7 @@ export type Database = {
           forward_head_posture_detected?: boolean
           id?: string
           peak_speed_kmh?: number
-          result?: NonNullable<Json>
+          result?: Json
           stride_frequency_hz?: number | null
           student_id?: string
           thoracic_mobility_restricted?: boolean
@@ -1028,7 +1005,6 @@ export type Database = {
           role: Database["public"]["Enums"]["user_role"]
           updated_at: string | null
         }
-        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string | null
@@ -1056,7 +1032,6 @@ export type Database = {
           student_id: string | null
           teacher_id: string | null
         }
-        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -1093,7 +1068,6 @@ export type Database = {
           trial_ends_at: string
           user_id: string
         }
-        ComputedFields: never
         Insert: {
           created_at?: string
           plan_status?: string
@@ -1116,7 +1090,6 @@ export type Database = {
           user_id: string
           version: string
         }
-        ComputedFields: never
         Insert: {
           accepted_at?: string
           consent_type: string
@@ -1168,8 +1141,8 @@ export type Database = {
         Args: { _function_name: string; _user_id: string }
         Returns: Json
       }
-      get_my_ai_quota: { Args: Record<PropertyKey, never>; Returns: Json }
-      get_teacher_access: { Args: Record<PropertyKey, never>; Returns: Json }
+      get_my_ai_quota: { Args: never; Returns: Json }
+      get_teacher_access: { Args: never; Returns: Json }
       get_teacher_students: {
         Args: { teacher_id?: string }
         Returns: {
