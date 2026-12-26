@@ -9,6 +9,9 @@ import { ActiveAssessmentProvider } from "./contexts/ActiveAssessmentContext";
 import { AuthProvider, useAuth } from "./hooks/useAuth";
 import AuthPage from "./components/auth/AuthPage";
 import { Loader2 } from "lucide-react";
+import ConsentGate from "./components/legal/ConsentGate";
+import TrialGate from "./components/billing/TrialGate";
+import LegalPage from "./pages/LegalPage";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -45,7 +48,9 @@ const App = () => {
                 <Sonner />
                 <Routes>
                   <Route path="/auth" element={<AuthPage />} />
-                  <Route path="/" element={<AuthGate><Index /></AuthGate>} />
+                  <Route path="/termos" element={<LegalPage kind="termos" />} />
+                  <Route path="/privacidade" element={<LegalPage kind="privacidade" />} />
+                  <Route path="/" element={<AuthGate><ConsentGate><TrialGate><Index /></TrialGate></ConsentGate></AuthGate>} />
                   <Route path="*" element={<Navigate to="/" replace />} />
                 </Routes>
               </TooltipProvider>
