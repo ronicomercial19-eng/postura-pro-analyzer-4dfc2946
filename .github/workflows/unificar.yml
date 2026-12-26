@@ -1,0 +1,54 @@
+name: unificar-uma-vez
+on:
+  push:
+    branches: [tmp/unificar]
+permissions:
+  contents: write
+jobs:
+  unificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Merge, validar e publicar
+        shell: bash
+        run: |
+          set -euo pipefail
+          OURS=25e9c9ea07491f27fb887fc1aa3e260532833e3e
+          THEIRS=67af3d137792aa698fd5be6a4ebbcd69b4a6685d
+          MAIN=823b74ab952a7cc8b3eaf61d5f20a8e40374a18c
+          TREE=6673c1911e1ff4df8240972d8b2e5106c73b0642
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          test "$(git rev-parse origin/main)" = "$MAIN"
+          git checkout -q -B unificacao $OURS
+          git merge --no-commit --no-ff $THEIRS >/dev/null 2>&1 || true
+          git rm -qf src/components/{FeedbackSystem,PhotoUploadSystem,PosturalAssessment,RoleDashboard,SystemSummary}.tsx
+          python3 - <<'PY'
+          import re
+          pat=re.compile(r'^<<<<<<< [^\n]*\n(.*?)^=======\n(.*?)^>>>>>>> [^\n]*\n',re.S|re.M)
+          def res(f,fn):
+              s=open(f,encoding='utf-8').read(); s=pat.sub(lambda m:fn(m.group(1),m.group(2)),s); open(f,'w',encoding='utf-8').write(s)
+          res('src/components/Header.tsx',lambda a,b:'              <AiQuotaBadge />\n'+a)
+          res('src/components/auth/AuthPage.tsx',lambda a,b:b if 'acceptedTerms' in b else a)
+          res('supabase/functions/analyze-report/index.ts',lambda a,b:b)
+          PY
+          git checkout -q --ours index.html
+          git checkout -q --theirs src/integrations/supabase/legacyTables.ts src/integrations/supabase/types.ts supabase/config.toml supabase/functions/fitpro-api/index.ts bun.lock
+          rm supabase/functions/analyze-report/ai-quota.ts
+          npx -y bun@1.2.23 install --lockfile-only --ignore-scripts
+          git add -A -- . ':!package-lock.json'
+          git checkout -q -- package-lock.json
+          echo "arvore: $(git write-tree)"
+          test "$(git write-tree)" = "$TREE"
+          git commit -qm "merge: unifica a linha do Lovable com a redesign-nine"
+          MERGED=$(git rev-parse HEAD)
+          npm install --ignore-scripts --legacy-peer-deps
+          npx tsc -p tsconfig.app.json --noEmit
+          npx vite build
+          FINAL=$(git commit-tree "$TREE" -p $MAIN -p $MERGED -m "merge: main passa a ter a linha unica do produto")
+          git push --atomic origin $FINAL:refs/heads/main $MERGED:refs/heads/unificacao
